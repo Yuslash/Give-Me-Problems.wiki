@@ -1,42 +1,52 @@
-Welcome to the Give-Me-Problems wiki!
-
 # **Two Sums**
-##  Two Arguments in function nums and target both are integers - Indices of the two numbers such they Add up to target
 
-## **My Understanding so far**
+## **Problem Statement**
+Given an array of integers `nums` and an integer `target`, return the **indices** of the two numbers such that they add up to the `target`.
 
-*If the target number is 10 then In the Question it says _**Return of the two numbers**_ which means return number such that _**they added upto target**_
+---
 
-*Nums = [2,7,11,17]
-*target = 9
-*Those two indices that will get the target number - 2 + 7 = 9 
-*So in the array the two indices are [0, 1]
+## **Understanding**
+- **Example Input**:
 
-#**How? Require Methods**
-1. Two Loops - Outer Loop and Inner Loop 
-2. One Condition - if i + j === target 
-3. Return - the above condition pass then return
+nums = [2, 7, 11, 15] target = 9
 
-#**Syntax**
-`var twoSum = function(nums, target) {
-  for (let i = 0; i < nums.length; i++) {
-    for (let j = i + 1; j < nums.length; j++) {
-      if (nums[i] + nums[j] === target) {
-        return [i, j]
-      }
+- **Explanation**:
+- The two numbers that sum up to `target` are `2` and `7`.
+- Their indices in the array are `[0, 1]`.
+- **Output**: `[0, 1]`.
+
+---
+
+## **Approach**
+
+### 1. **Brute Force (Two Loops)**
+We can solve this problem by using two nested loops:
+- The outer loop picks each number.
+- The inner loop checks all subsequent numbers to find a pair that adds up to the target.
+
+### **Steps**:
+1. Traverse the array using the outer loop.
+2. Use the inner loop to compare the current number with the rest of the numbers.
+3. Check if the sum equals the target.
+4. If a match is found, return the indices.
+5. If no match is found, return an empty array.
+
+---
+
+## **Code (Two Loops)**
+```javascript
+var twoSum = function(nums, target) {
+for (let i = 0; i < nums.length; i++) {
+  for (let j = i + 1; j < nums.length; j++) {
+    if (nums[i] + nums[j] === target) {
+      return [i, j]
     }
   }
-  return []
+}
+return []
 }
 
+// Example Usage
 var nums = [2, 17, 7, 15]
-
 var target = 9
-
-console.log(twoSum(nums, target))`
-
-#**Explaination**
-*OuterLoop : Goes through the array, Picking each Numbers
-*InnerLoop: Check The Next Number to find a pair that adds up to target
-*Condition: if (nums[i]+nums[j] === target) return [i, j]
-*It will return [0,1]
+console.log(twoSum(nums, target)) // Output: [0, 2]
